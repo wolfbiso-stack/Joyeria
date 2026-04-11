@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useAuth } from './hooks/useAuth';
 import { Login } from './components/Login';
 import { Navbar } from './components/Navbar';
-import { useCampaigns, type Campaign } from './hooks/useCampaigns';
+import { useCampaigns } from './hooks/useCampaigns';
 import { ActiveCampaignView } from './views/ActiveCampaign';
 import { CampaignHistory } from './views/CampaignHistory';
 import { InventoryView } from './views/InventoryView';
-import { PlusCircle, Diamond, Package } from 'lucide-react';
+import { PlusCircle, Diamond } from 'lucide-react';
 
 function App() {
   const { user, loading: authLoading } = useAuth();

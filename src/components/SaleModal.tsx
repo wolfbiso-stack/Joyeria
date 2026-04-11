@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, DollarSign, User, MapPin, Calendar, CreditCard } from 'lucide-react';
+import { X, User, CreditCard } from 'lucide-react';
 import type { Product } from '../hooks/useProducts';
 
 interface SaleModalProps {

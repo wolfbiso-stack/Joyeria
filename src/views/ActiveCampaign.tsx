@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, CheckSquare, PlusSquare, Search } from 'lucide-react';
+import { PlusSquare, Search, CheckSquare } from 'lucide-react';
 import type { Campaign } from '../hooks/useCampaigns';
 import { useProducts, type Product } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';

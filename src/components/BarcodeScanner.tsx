@@ -11,6 +11,27 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({ onScan, onClose 
   const scannerRef = useRef<Html5QrcodeScanner | null>(null);
   const regionId = "barcode-scanner-region";
 
+  const playBeep = () => {
+    try {
+      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.1);
+    } catch (e) {
+      console.error('Audio error:', e);
+    }
+  };
+
   useEffect(() => {
     // Create configured scanner
     const scanner = new Html5QrcodeScanner(
@@ -25,11 +46,12 @@ export const BarcodeScanner: React.FC<BarcodeScannerProps> = ({ onScan, onClose 
 
     scanner.render(
       (decodedText) => {
+        playBeep();
         onScan(decodedText);
         scanner.clear().then(() => onClose()).catch(e => console.error(e));
       },
-      (error) => {
-        // Silently ignore scan errors (they happen every frame if no code found)
+      () => {
+        // Silently ignore scan errors
       }
     );
 
