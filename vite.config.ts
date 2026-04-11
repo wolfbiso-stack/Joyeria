@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/joyeria/', // Cambia esto por el nombre de tu repo en GitHub
+  base: './', // 👈 MUY IMPORTANTE
 })
